@@ -1,0 +1,32 @@
+name: CPH2819 device guard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Enforce OPPO A6X 4G only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exclusive device identity and safety warnings
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'ONLY FOR OPPO A6X 4G' README.md
+          grep -Fq 'ТОЛЬКО ДЛЯ OPPO A6X 4G' README.ru.md
+          grep -Fq '"device_model": "CPH2819"' device/target.json
+          grep -Fq '"exclusive_device": true' device/target.json
+          grep -Fq '"release_allowed": false' device/target.json
+          bash -n scripts/apply-patches.sh scripts/build.sh
+          echo "Device guard passed. This does NOT mean a kernel has been built or tested."
+      - name: Explain scaffold status
+        run: |
+          echo "Kernel build is intentionally disabled until the exact CPH2819 source, defconfig, and patch series are verified."
+          echo "!!!!! ONLY FOR OPPO A6X 4G !!!!!"
+          echo "!!!!! ТОЛЬКО ДЛЯ OPPO A6X 4G !!!!!"
