@@ -23,7 +23,7 @@
 
 This repository is a clean project scaffold. It does not yet contain a complete kernel source tree, a device-tested configuration, or a flashable image/ZIP. No compatibility or boot success is claimed.
 
-The planned approach is to start from the Android Common Kernel 5.15.197 baseline, audit OPPO SM6225 vendor changes, and port only the changes required by the OPPO A6X 4G (CPH2819). The exact vendor source revision, device configuration, boot image integration, and ABI compatibility must be verified before producing a release.
+The planned approach is to start from the Android Common Kernel 5.15.197 baseline, audit OPPO SM6225 vendor changes, and port only the changes required by the OPPO A6X 4G (CPH2819). The exact vendor source revision, device configuration, boot image integration, and ABI compatibility must be verified before producing a release. The initial [CPH2819 source audit](device/source-audit.md) found that the checked public OPPO SM6225 branches are older than the device-reported 5.15.197 kernel; none is accepted as the device source.
 
 ## Non-negotiable device restriction
 
