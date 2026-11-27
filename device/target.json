@@ -1,0 +1,15 @@
+{
+  "project": "Tango32",
+  "device_name": "OPPO A6X 4G",
+  "device_model": "CPH2819",
+  "supported_devices": ["CPH2819"],
+  "exclusive_device": true,
+  "status": "scaffold_only_not_flashable",
+  "kernel_baseline_candidate": "android13-5.15-2026-03",
+  "kernel_baseline_version": "5.15.197",
+  "vendor_source": "oppo-source/android_kernel_oppo_sm6225",
+  "vendor_source_revision": "UNVERIFIED",
+  "defconfig": "UNVERIFIED",
+  "kernel_release": "5.15.197-android13-8-o-01072-gdf6fcd9bb084",
+  "release_allowed": false
+}
